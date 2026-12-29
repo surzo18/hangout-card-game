@@ -1,0 +1,50 @@
+@use '../abstracts' as *;
+
+.price-box {
+    display: inline-block;
+    border-bottom: 3px solidvar(--color-accent);
+    border-top: 3px solidvar(--color-accent);
+    border-radius: 8px;
+    padding: 6px 18px;
+    text-align: center;
+    margin-bottom: 10px;
+
+    .original-price {
+        text-decoration: line-through;
+        font-size: 1.5rem;
+        color: var(--color-muted);
+        font-weight: normal;
+    }
+
+    .discounted-price {
+        font-size: 2rem;
+        color: var(--color-success);
+        font-weight: 900;
+    }
+}
+
+@media only screen and (min-width: 400px) {
+    .price-box {
+        margin: 0 10px 0;
+        border: none;
+    }
+}
+
+@include respond-to-large {
+    .price-box {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+@include respond-to-extra-large{
+    .price-box {
+        .original-price {
+            font-size: 2rem;
+        }
+
+        .discounted-price {
+            font-size: 2.5rem;
+        }
+    }
+}

@@ -1,0 +1,14 @@
+// Footer Test Indicator (Temporary, optional)
+.test-footer-indicator {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--font-size-lg);
+    text-align: center;
+    color: var(--color-white);
+    background-color: var(--color-accent);
+    font-weight: var(--font-weight-bold);
+    z-index: var(--z-index-sticky);
+}

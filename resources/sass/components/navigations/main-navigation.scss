@@ -1,0 +1,36 @@
+@use '../../abstracts' as *;
+
+.main-navbar {
+    margin-top: 1.25rem; // 20px
+
+    .main-navbar-list {
+        justify-content: center;
+        padding-left: 0;
+        display: none;
+        flex-wrap: wrap; // allow wrapping when items don't fit
+    }
+
+    .main-navbar-item {
+        text-transform: uppercase;
+        margin: 0 1.5625rem 0.5rem; // 25px horizontal, 0.5rem bottom for wrapping
+    }
+
+    .navbar-line {
+        margin: 0 auto;
+        border-bottom: 0.1875rem solid var(--color-dark-red); // 3px
+        width: 17.5rem; // 280px
+        display: none;
+    }
+}
+
+@include respond-to-medium {
+    .main-navbar {
+        .main-navbar-list {
+            display: flex;
+        }
+
+        .navbar-line {
+            display: flex;
+        }
+    }
+}

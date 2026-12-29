@@ -1,0 +1,119 @@
+@use '../../abstracts' as *;
+
+#follow-us {
+    margin-bottom: 20px;
+
+    .social-icons-container{
+        display: flex;
+        align-items: center
+    }
+
+    .kangaroo-fishing {
+        max-width: 300px;
+        width: 32.68vw;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .kangaroo-fishing-desktop {
+        aspect-ratio: 1 / 1;
+    }
+
+    .instagram-icon{
+        width:40px;
+        color:var(--color-white);
+        transition: color .3s ease;
+    }
+
+    .instagram-icon:hover,
+    .youtube-icon:hover,
+    .tiktok-icon:hover{
+        color:var(--color-accent);
+    }
+
+    .youtube-icon{
+        width:50px;
+        color:var(--color-white);
+        transition: color .3s ease;
+    }
+
+    .tiktok-icon{
+        width:40px;
+        color:var(--color-white);
+        transition: color .3s ease;
+    }
+}
+
+@include respond-to-large {
+    #follow-us {
+        .social-icons-container{
+            font-size: 1.4rem;
+        }
+
+        .instagram-icon{
+            width:50px;
+        }
+
+        .youtube-icon{
+            width:70px;
+        }
+
+        .tiktok-icon{
+            width:50px;
+        }
+    }
+}
+@media only screen and (min-width: #{$medium-screen}px) {
+    #follow-us {
+        .kangaroo-fishing-desktop{
+            width: 26.56vw;
+            height: auto;
+        }
+    }
+}
+
+
+@media only screen and (min-width: #{$large-screen}px) {
+    #follow-us {
+        .social-icons-container{
+            font-size: 1.6rem;
+        }
+    }
+}
+
+@include respond-to-extra-large{
+
+    #follow-us {
+        .social-icons-container{
+            font-size: 1.8rem;
+        }
+
+        .instagram-icon{
+            width:60px;
+        }
+
+        .youtube-icon{
+            width:100px;
+        }
+
+        .tiktok-icon{
+            width:60px;
+        }
+    }
+}
+
+
+@include respond-to-extra-large {
+    #follow-us {
+
+        .social-icons-container{
+            font-size: 2.2rem;
+        }
+
+        .kangaroo-fishing-desktop{
+            max-width: 500px;
+            flex-grow: 1;
+            margin-left: 40px;
+        }
+    }
+}

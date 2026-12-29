@@ -1,0 +1,142 @@
+@use '../abstracts' as *;
+
+// -----------------------------------------------------------------------------
+// Font Size Utilities
+// -----------------------------------------------------------------------------
+
+@each $name, $size in $font-sizes {
+    .text-#{$name} {
+        font-size: $size !important;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Font Weight Utilities
+// -----------------------------------------------------------------------------
+
+.fw-light    { font-weight: $font-weight-light !important; }
+.fw-normal   { font-weight: $font-weight-normal !important; }
+.fw-medium   { font-weight: $font-weight-medium !important; }
+.fw-bold     { font-weight: $font-weight-bold !important; }
+
+// -----------------------------------------------------------------------------
+// Text Alignment (Default + Breakpoints)
+// -----------------------------------------------------------------------------
+
+.text-start   { text-align: start !important; }
+.text-center  { text-align: center !important; }
+.text-end     { text-align: end !important; }
+
+@media (min-width: 576px) {
+    .text-sm-start   { text-align: start !important; }
+    .text-sm-center  { text-align: center !important; }
+    .text-sm-end     { text-align: end !important; }
+}
+
+@media (min-width: 768px) {
+    .text-md-start   { text-align: start !important; }
+    .text-md-center  { text-align: center !important; }
+    .text-md-end     { text-align: end !important; }
+}
+
+@media (min-width: 992px) {
+    .text-lg-start   { text-align: start !important; }
+    .text-lg-center  { text-align: center !important; }
+    .text-lg-end     { text-align: end !important; }
+}
+
+@media (min-width: 1200px) {
+    .text-xl-start   { text-align: start !important; }
+    .text-xl-center  { text-align: center !important; }
+    .text-xl-end     { text-align: end !important; }
+}
+
+@media (min-width: 1400px) {
+    .text-xxl-start   { text-align: start !important; }
+    .text-xxl-center  { text-align: center !important; }
+    .text-xxl-end     { text-align: end !important; }
+}
+
+// -----------------------------------------------------------------------------
+// Text Transform Utilities
+// -----------------------------------------------------------------------------
+
+.text-uppercase    { text-transform: uppercase !important; }
+.text-lowercase    { text-transform: lowercase !important; }
+.text-capitalize   { text-transform: capitalize !important; }
+.text-normalcase   { text-transform: none !important; }
+
+// -----------------------------------------------------------------------------
+// Line Height Utilities
+// -----------------------------------------------------------------------------
+
+.lh-1      { line-height: 1 !important; }
+.lh-sm     { line-height: 1.2 !important; }
+.lh-base   { line-height: var(--line-height-base) !important; }
+.lh-lg     { line-height: 1.8 !important; }
+
+// -----------------------------------------------------------------------------
+// Truncation / Wrapping
+// -----------------------------------------------------------------------------
+
+.text-truncate {
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+.text-wrap    { white-space: normal !important; }
+.text-nowrap  { white-space: nowrap !important; }
+.text-break   {
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+}
+
+// -----------------------------------------------------------------------------
+// Text Decoration
+// -----------------------------------------------------------------------------
+
+.text-decoration-none          { text-decoration: none !important; }
+.text-decoration-underline     { text-decoration: underline !important; }
+.text-decoration-line-through  { text-decoration: line-through !important; }
+
+// -----------------------------------------------------------------------------
+// Text Colors
+// -----------------------------------------------------------------------------
+
+.text-muted    { color: var(--color-muted) !important; }
+.text-white    { color: var(--color-white) !important; }
+.text-danger   { color: var(--color-danger) !important; }
+.text-success  { color: var(--color-success) !important; }
+.text-warning  { color: var(--color-warning) !important; }
+.text-info     { color: var(--color-info) !important; }
+
+// -----------------------------------------------------------------------------
+// Utility Presets
+// -----------------------------------------------------------------------------
+
+.text-paragraph-special {
+    color: var(--color-white);
+    font-weight: $font-weight-medium;
+    font-size: $font-size-sm;
+    word-break: break-word;
+    hyphens: auto;
+    margin-bottom: $spacing-sm;
+
+    @include respond-to-medium {
+        font-size: $font-size-base;
+        margin-bottom: $spacing-md;
+    }
+
+    @include respond-to-extra-large {
+        font-size: $font-size-lg;
+        margin-bottom: $spacing-lg;
+    }
+}
+
+.lead {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-light;
+    line-height: 1.7;
+    margin-bottom: $spacing-md;
+}

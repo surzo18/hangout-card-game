@@ -1,0 +1,137 @@
+@use '../abstracts' as *;
+
+// Basic Input Styling
+.form-input,
+textarea,
+select {
+    padding: var(--spacing-xs) var(--spacing-md);
+    border: none;
+    width: 100%;
+    border-radius: var(--radius-md);
+    height: 44px;
+    outline: none;
+    font-weight: var(--font-weight-bold);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    color: #333;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    margin-bottom: var(--spacing-md);
+}
+
+// Label styling
+.form-label {
+    color: var(--color-white);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
+    padding-left: var(--spacing-xs);
+}
+
+// Readonly input
+.form-input:read-only {
+    background-color: var(--color-muted);
+}
+
+// Select arrow styling
+select {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='%23333' d='M10 12l-5-5h10l-5 5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--spacing-sm) center;
+    background-size: 12px;
+    cursor: pointer;
+    max-width: 150px;
+}
+
+// Checkbox & Radio inputs
+input[type="checkbox"],
+input[type="radio"] {
+    min-width: auto;
+    width: 16px;
+    height: 16px;
+    margin-right: var(--spacing-xs);
+    margin-bottom: 0;
+}
+
+
+// -----------------------------------------------------------------------------
+// File: _form.scss
+// Description: Form groups and input controls styled using CSS variables.
+// -----------------------------------------------------------------------------
+
+.form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+// === Form Control ===
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-input-bg);
+    background-clip: padding-box;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+    &::placeholder {
+        color: var(--color-muted);
+        opacity: 1;
+    }
+
+    &:focus {
+        outline: 0;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 0.25rem var(--color-focus-ring);
+    }
+
+    &:disabled,
+    &[readonly] {
+        background-color: var(--color-input-disabled);
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    &.is-valid {
+        border-color: var(--color-success);
+        box-shadow: 0 0 0 0.25rem rgba(56, 193, 114, 0.25);
+    }
+
+    &.is-invalid {
+        border-color: var(--color-danger);
+        box-shadow: 0 0 0 0.25rem rgba(255, 77, 79, 0.25);
+    }
+
+}
+
+// === Checkbox & Radio Validation States ===
+.form-check-input {
+    &.is-valid {
+        border-color: var(--color-success);
+        background-color: var(--color-success);
+        box-shadow: 0 0 0 0.25rem rgba(56, 193, 114, 0.25);
+    }
+
+    &.is-invalid {
+        border-color: var(--color-danger);
+        background-color: var(--color-danger);
+        box-shadow: 0 0 0 0.25rem rgba(255, 77, 79, 0.25);
+    }
+}
+
+.form-check-label {
+    &.is-valid {
+        color: var(--color-success);
+    }
+
+    &.is-invalid {
+        color: var(--color-danger);
+    }
+}

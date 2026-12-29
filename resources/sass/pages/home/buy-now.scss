@@ -1,0 +1,216 @@
+@use '../../abstracts' as *;
+
+#buy-now {
+    padding-top: 20px;
+
+    .shop-top-container {
+        margin-bottom: 40px;
+
+        .shop-card {
+            @include rectangle-style;
+            position: relative;
+            width: 80vw;
+            height: calc(80vw * 3 / 4);
+            background-image: url("/assets/imgs/mockups/playing-cards.png");
+            background-size: 208.53% auto;
+            background-position: 25.54% 39.74%;
+            background-repeat: no-repeat;
+        }
+
+        .buy-now-button {
+            display: flex;
+            width: 100%;
+            max-width: 200px;
+            min-width: 180px;
+            transition: color 0.3s ease;
+            background-color: var(--color-warning);
+            border-color: var(--color-warning);
+
+            .arrow-right {
+                color: var(--color-white);
+                width: 12px;
+                height: 12px;
+                transform: scaleX(-1);
+                margin-left: 3px;
+            }
+        }
+
+        .buy-now-button:hover {
+            background-color: var(--color-warning-hover);
+            border-color: var(--color-warning-hover);
+            color: var(--color-white);
+        }
+
+        .main-page-secondary-header-upper, .main-page-secondary-header-lower {
+            font-weight: 800;
+        }
+
+        .shop-actions-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+    }
+
+    .line {
+        @include line(var(--color-dark-red));
+        margin: 0 auto 63px;
+        width: 125px;
+    }
+}
+
+@media only screen and (min-width: 400px) {
+    #buy-now {
+        .shop-top-container {
+
+            .shop-text-container {
+                text-align: left !important;
+
+                .text-paragraph-special {
+                    text-align: justify !important;
+                }
+            }
+
+            .shop-actions-container {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+    }
+}
+
+@include respond-to-small {
+    #buy-now {
+        padding-top: 40px;
+
+        .shop-top-container {
+
+            .shop-description {
+                width: 100%;
+
+                .shop-text-container {
+                    .main-page-secondary-header-upper,
+                    .main-page-secondary-header-lower {
+                        width: 50%;
+                        margin-left: auto;
+                    }
+                }
+
+                .shop-card {
+                    width: 50%;
+                    height: calc(83.1vw * 0.50 * 3 / 4);
+                    margin-right: 16px;
+                }
+
+                .main-page-paragraph-container {
+                    width: 50%;
+                }
+            }
+
+            .shop-actions-container {
+                flex-direction: column;
+            }
+        }
+    }
+}
+
+@media only screen and (min-width: #{$medium-screen}px) {
+    #buy-now {
+        .shop-top-container {
+            margin-bottom: 50px;
+
+            .shop-description {
+                .shop-text-container {
+                    .main-page-secondary-header-upper,
+                    .main-page-secondary-header-lower {
+                        width: 48%;
+                    }
+                }
+
+                .shop-card {
+                    margin-right: 24px;
+                }
+
+                .buy-now-button {
+                    .arrow-right {
+                        width: 29px;
+                        margin-top: -3px;
+                        margin-left: -11px;
+                    }
+                }
+            }
+        }
+
+        .line {
+            width: 34.44%;
+            max-width: 303px;
+        }
+    }
+}
+
+@media only screen and (min-width: #{$large-screen}px) {
+    #buy-now {
+        .shop-top-container {
+
+            .shop-text-container {
+                text-align: center !important;
+            }
+
+            .shop-description {
+
+                .shop-card {
+                    margin-right: 35px;
+                }
+            }
+        }
+    }
+}
+
+@include respond-to-extra-large{
+    #buy-now {
+        padding-top: 60px;
+
+        .shop-top-container {
+            margin-bottom: 80px;
+
+            .shop-description {
+                width: 32.95vw;
+                max-width: 516px;
+
+                .main-page-paragraph-container {
+                    width: 100%;
+                }
+
+                .shop-text-container {
+
+                    .text-paragraph-special {
+                        text-align: center !important;
+                    }
+
+                    .main-page-secondary-header-upper,
+                    .main-page-secondary-header-lower {
+                        width: auto;
+                        display: block;
+                    }
+                }
+            }
+
+            .shop-card {
+                max-width: 700px;
+                max-height: 465px;
+                width: 48.75vw;
+                height: calc(57.5vw * 9 / 16);
+                background-image: url("/assets/imgs/mockups/playing-cards.png");
+                background-size: 150% auto;
+                background-position: 38.54% 44.74%;
+                background-repeat: no-repeat;
+            }
+
+            .buy-now-button {
+                max-width: 250px;
+                font-size: 1.5rem;
+            }
+        }
+    }
+}

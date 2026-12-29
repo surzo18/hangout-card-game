@@ -1,0 +1,44 @@
+@use '../abstracts' as *;
+
+/* ===================================
+   Main Header Component
+=================================== */
+.main-header {
+    padding-top: 5.25rem;
+    text-align: center;
+    padding-bottom: 1rem;
+    border-bottom: 0.1875rem solid var(--color-dark-red);
+
+    .main-header-container {
+        max-width: 28.125rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 auto;
+    }
+
+    .admin-button {
+        position: fixed;
+        top: 0.625rem;
+        right: 0.625rem;
+        z-index: var(--z-index-fixed);
+    }
+
+    .right-header-nav {
+        display: flex;
+        align-items: center;
+        height: 1.875rem;
+
+        .instagram-icon {
+            color: var(--color-text);
+            width: 1.5625rem;
+            margin: 0 0.625rem;
+            transition: color var(--transition-base);
+
+        }
+
+        .instagram-icon:hover{
+            color: var(--color-link-hover);
+        }
+    }
+}

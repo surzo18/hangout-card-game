@@ -1,0 +1,198 @@
+@use '../../abstracts' as *;
+
+#testimonials {
+    .js-testimonial {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 1s ease-in-out, visibility 0s 1s;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        transform: translateY(-50%);
+    }
+
+    .js-testimonial.active {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 2s ease-in-out, visibility 0s 0s;
+    }
+
+    .falling-koala-line {
+        margin: 0 auto;
+        width: 29.07vw;
+        max-width: 303px;
+        border-bottom: 3px solid var(--color-dark-red);
+    }
+
+    .falling-koala-candy-image {
+        width: 30.93vw;
+        min-width: 133px;
+        max-width: 375px;
+        margin-top: 14px;
+        max-height: 375px;
+        min-height: 133px;
+        height: 30.93vw;
+    }
+
+    .testimonials-header {
+        .line {
+            flex-grow: 1;
+            border-bottom: 3px solid var(--color-dark-red);
+        }
+
+        .main-page-lower-header {
+            line-height: 1.6rem;
+            font-size: 1.6rem;
+            border-bottom: none;
+            margin: 0 2.33vw;
+        }
+    }
+
+    .testimonials-bottom-container {
+        height: 38.81vw;
+    }
+
+    .us-reviews-text {
+        color: var(--color-muted);
+        font-weight: 500;
+        width: 30.03vw;
+        text-align: center;
+        font-size: 0.75rem;
+        position: absolute;
+        transform: matrix(0.87, -0.5, 0.5, 0.87, 0, 0);
+        top: 3.00vw;
+        left: 0;
+    }
+
+    .boner-dog-image {
+        width: 35.81vw;
+        position: absolute;
+        top: 0;
+        right: -3.00vw;
+    }
+
+    .long-arrow-image {
+        width: 44.21vw;
+        position: absolute;
+        top: 15.02vw;
+        right: 21.02vw;
+    }
+}
+
+@include respond-to-small {
+    #testimonials {
+        .testimonials-header {
+            .main-page-lower-header {
+                font-size: 1.8rem;
+            }
+        }
+
+        .us-reviews-text {
+            font-size: 1rem;
+            top: -10vw;
+            right: 54vw;
+            left: auto;
+        }
+
+        .boner-dog-image {
+            top: -15vw;
+            max-width: 500px;
+        }
+
+        .long-arrow-image {
+            top: 0;
+            max-width: 620px;
+        }
+
+        .testimonials-bottom-container {
+            height: 23.81vw;
+        }
+    }
+}
+
+@media only screen and (min-width: #{$medium-screen}px) {
+    #testimonials {
+        .testimonials-header {
+            .main-page-lower-header {
+                font-size: 2rem;
+            }
+        }
+
+        .us-reviews-text {
+            max-width: 170px;
+            top: -7vw;
+            right: 56vw;
+        }
+    }
+}
+
+@media only screen and (min-width: #{$large-screen}px) {
+    #testimonials {
+        .testimonials-header {
+            .main-page-lower-header {
+                font-size: 2.2rem;
+            }
+        }
+
+        .us-reviews-text {
+            top: -6vw;
+            right: 58vw;
+        }
+    }
+}
+
+@include respond-to-extra-large{
+    #testimonials {
+        .testimonials-header {
+            .main-page-lower-header {
+                font-size: 2.2rem;
+            }
+        }
+
+        .us-reviews-text {
+            top: -4vw;
+            right: 59vw;
+        }
+
+        .boner-dog-image {
+            top: -15vw;
+            max-width: 500px;
+        }
+
+        .long-arrow-image {
+            top: 0;
+            max-width: 620px;
+        }
+    }
+}
+
+@include respond-to-extra-large {
+    #testimonials {
+        .testimonials-header {
+            .main-page-lower-header {
+                font-size: 2.2rem;
+            }
+        }
+
+        .us-reviews-text {
+            top: -11.29%;
+            right: 69.46%;
+        }
+
+        .boner-dog-image {
+            top: -46.32%;
+            max-width: 500px;
+        }
+
+        .long-arrow-image {
+            top: 0;
+            right: 22.27%;
+            max-width: 620px;
+        }
+
+        .testimonials-bottom-container {
+            height: 400px;
+        }
+    }
+}

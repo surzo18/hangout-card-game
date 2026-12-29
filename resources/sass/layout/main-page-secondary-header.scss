@@ -1,0 +1,58 @@
+@use '../abstracts' as *;
+
+.main-page-secondary-header-upper {
+    font-size: 1.3rem;
+    color: var(--color-white);
+    margin-bottom: 0;
+}
+
+.main-page-secondary-header-lower {
+    color: var(--color-white);
+    font-size: 1.5rem;
+    padding-bottom: 5px;
+    border-bottom: 3px solid var(--color-dark-red);
+    margin-bottom: 25px;
+}
+
+@media only screen and (min-width: #{$medium-screen}px) {
+    .main-page-secondary-header-upper {
+        font-size: 2.1rem;
+    }
+
+    .main-page-secondary-header-lower {
+        font-size: 2.4rem;
+    }
+}
+
+
+@media only screen and (min-width: #{$large-screen}px) {
+    .main-page-secondary-header-upper {
+        font-size: 2.4rem;
+    }
+
+    .main-page-secondary-header-lower {
+        font-size: 2.7rem;
+    }
+}
+
+
+@include respond-to-extra-large{
+    .main-page-secondary-header-upper {
+        font-size: 2.7rem;
+    }
+
+    .main-page-secondary-header-lower {
+        font-size: 3rem;
+    }
+}
+
+@include respond-to-extra-large {
+
+    .main-page-secondary-header-upper {
+        font-size: 3rem;
+    }
+
+    .main-page-secondary-header-lower {
+        font-size: 3.3rem;
+    }
+}

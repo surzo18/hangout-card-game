@@ -1,0 +1,114 @@
+:root {
+    /* === Backgrounds & Surfaces === */
+    --color-bg: #121212; // Main background
+    --color-surface: #1e1e1e; // Cards, modals, etc.
+    --color-input-bg: #1e1e1e;
+    --color-input-disabled: #333333;
+    --color-focus-ring: #cce0ff;
+    --color-border: #2a2a2a;
+    --backdrop-bg: rgba(0, 0, 0, 0.75);
+
+    /* === Text === */
+    --color-text: #eeeeee;
+    --color-muted: #a1a1a1;
+
+    /* === Brand & Accent === */
+    --color-primary: #0d6efd;
+    --color-primary-hover: #0a58ca;
+    --color-primary-active: #084298;
+
+    --color-accent: #771051;
+    --color-secondary: #ffed4a;
+
+    /* === Status Colors === */
+    --color-danger: #ff4d4f;
+    --color-danger-hover: #cc0000;
+    --color-success: #38c172;
+    --color-success-hover: #2f9e5f;
+    --color-warning: #e66d45;
+    --color-warning-hover: #da5126;
+    --color-disabled: #444444;
+
+    /* === Custom Colors === */
+    --color-dark-red: #8B0000;
+    --color-white: #ffffff;
+    --color-black: #000000;
+
+    /* === Links === */
+    --color-link: var(--color-white);
+    --color-link-hover: var(--color-accent);
+
+    /* === Buttons === */
+    --btn-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    --btn-radius: 20px;
+
+    /* === Card === */
+    --card-bg: var(--color-surface);
+    --card-border: var(--color-border);
+    --card-radius: var(--radius-md);
+    --card-shadow: var(--shadow-md);
+
+    --card-header-bg: transparent;
+    --card-footer-bg: transparent;
+
+    --card-padding: var(--spacing-md);
+
+    /* === Typography === */
+    --font-family-base: 'Montserrat', sans-serif;
+    --font-size-base: 16px;
+    --font-size-sm: 14px;
+    --font-size-lg: 18px;
+    --font-weight-normal: 400;
+    --font-weight-bold: 700;
+    --line-height-base: 1.6;
+
+    /* === Radius & Spacing === */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* === Shadows === */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.15);
+
+    /* === Z-Index === */
+    --z-index-dropdown: 1000;
+    --z-index-sticky: 1020;
+    --z-index-fixed: 1030;
+    --z-index-modal: 1050;
+
+    /* === Transitions === */
+    --transition-fast: 0.15s ease-in-out;
+    --transition-base: 0.3s ease-in-out;
+    --transition-slow: 0.5s ease-in-out;
+
+    /* === Easing Curves === */
+    --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+    --easing-in: cubic-bezier(0.4, 0, 1, 1);
+    --easing-out: cubic-bezier(0, 0, 0.2, 1);
+
+    /* === Layout Constants === */
+    --container-max-width: 1320px;
+    --container-wide-max-width: 2048px;
+    --container-padding: var(--spacing-md);
+    --sidebar-width: 280px;
+    --header-height: 64px;
+    --footer-height: 48px;
+
+    /* === Breakpoints (Bootstrap 5) === */
+    --breakpoint-xs: 0px;
+    --breakpoint-sm: 576px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 992px;
+    --breakpoint-xl: 1200px;
+    --breakpoint-xxl: 1400px;
+
+    /* === Overlay & Backdrop === */
+    --overlay-blur: blur(4px);
+}

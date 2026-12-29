@@ -1,0 +1,75 @@
+// -----------------------------------------------------------------------------
+// File: _mixins.scss
+// Description: SCSS mixins for reusable logic across the project
+// -----------------------------------------------------------------------------
+
+@use 'variables' as *;
+
+// Rectangle box with border
+@mixin rectangle-style($bg-color: var(--color-accent), $border-color: var(--color-white)) {
+    background-color: $bg-color;
+    border: 3px solid $border-color;
+    border-radius: 25px;
+}
+
+// Line (horizontal rule-like)
+@mixin line($color: var(--color-white)) {
+    border-bottom: 3px solid $color;
+    height: 0;
+    border-radius: 10%;
+}
+
+// Visually hidden (accessible offscreen content)
+@mixin visually-hidden {
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+}
+
+// Clearfix for floated elements
+@mixin clearfix {
+    &::after {
+        content: '';
+        display: table;
+        clear: both;
+    }
+}
+
+// Truncate text with ellipsis
+@mixin text-truncate {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+// Center with flex
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// Responsive font size with clamp()
+@mixin fluid-font($min, $max) {
+    font-size: clamp(#{$min}, 1vw + 1rem, #{$max});
+}
+
+// Create aspect-ratio box (e.g., 16/9 = 56.25%)
+@mixin aspect-ratio($width, $height) {
+    position: relative;
+    &::before {
+        content: '';
+        display: block;
+        padding-top: calc((#{$height} / #{$width}) * 100%);
+    }
+    > * {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+}

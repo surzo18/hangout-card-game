@@ -1,0 +1,10 @@
+// -----------------------------------------------------------------------------
+// File: themes.scss
+// Description: Central entry point for all theme styles used in the application.
+// Loads all available theme definitions (e.g., default, light, dark).
+// These themes define CSS custom properties using the :root scope
+// or theme-specific class selectors like .theme-dark for dynamic theming.
+// -----------------------------------------------------------------------------
+
+// Themes
+@forward "theme-default";   // Optional variant based on base

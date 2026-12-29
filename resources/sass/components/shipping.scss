@@ -1,0 +1,27 @@
+.packeta-img{
+    max-width:100px;
+}
+
+.packeta-selector-value{
+    border: 2px solid var(--color-accent);
+    border-radius:12px;
+    padding: 10px 15px;
+    font-size: 1.1rem;
+}
+
+.packeta-btn{
+    background-color: none;
+    border:none;
+    color:var(--color-accent);
+    font-size: 0.8rem;
+    padding:0;
+}
+
+.packeta-name {
+    font-size:0.9rem;
+}
+
+.packeta-url{
+    text-align: end;
+    font-size: 0.8rem;
+}

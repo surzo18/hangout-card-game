@@ -1,0 +1,89 @@
+// -----------------------------------------------------------------------------
+// Layout: Footer (responsive refactor with dynamic units)
+// -----------------------------------------------------------------------------
+
+@use '../abstracts' as *;
+
+.main-footer {
+    padding-top: var(--spacing-lg);
+    border-top: 0.1875rem solid var(--color-accent); // 3px → ~0.1875rem
+    text-align: center;
+    border-bottom: 3.125rem solid var(--color-accent); // 50px
+
+    @include respond-to-large {
+        border-bottom: 5rem solid var(--color-accent); // 80px
+    }
+
+    .footer-menu-container {
+        width: 100%;
+
+        @include respond-to-medium {
+            width: auto;
+        }
+    }
+
+    .hangout-footer-text,
+    .hangout-footer-link {
+        font-weight: var(--font-weight-normal);
+    }
+
+    .hangout-footer-text {
+        color: var(--color-muted);
+        margin-bottom: 0;
+    }
+
+    .hangout-footer-list {
+        text-align: left;
+    }
+
+    .hangout-footer-link {
+        text-align: left;
+        color: var(--color-white);
+
+        &:hover {
+            color: var(--color-accent);
+        }
+    }
+
+    .social-media-header {
+        margin: 0 auto var(--spacing-md);
+        display: inline-block;
+        font-weight: var(--font-weight-bold);
+        color: var(--color-white);
+        border-bottom: 0.0625rem solid var(--color-accent); // 1px
+        padding-bottom: var(--spacing-xs);
+    }
+
+    .social-icons-container {
+        max-width: 18.75rem; // 300px
+        display: flex;
+        justify-content: center;
+        gap: var(--spacing-md);
+        font-size: var(--font-size-base);
+        align-items: center;
+
+        @include respond-to-medium {
+            font-size: var(--font-size-lg);
+        }
+
+        .social-icon {
+            width: 2.5rem; // 40px
+            color: var(--color-white);
+            transition: color var(--transition-base);
+
+            &:hover {
+                color: var(--color-accent);
+            }
+        }
+
+        .youtube-icon {
+            width: 3.125rem; // 50px
+        }
+    }
+
+    .line {
+        margin: var(--spacing-md) auto var(--spacing-lg);
+        width: 3.125rem; // 50px
+        border-bottom: 0.0625rem solid var(--color-dark-red); // 1px
+    }
+}

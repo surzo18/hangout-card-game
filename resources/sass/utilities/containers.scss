@@ -1,0 +1,25 @@
+@use '../abstracts' as *;
+
+// Standard page container
+.container {
+    padding-left: 8.45vw;
+    padding-right: 8.45vw;
+
+    @include respond-to-large {
+        padding-left: var(--spacing-xxl, 85px);
+        padding-right: var(--spacing-xxl, 85px);
+    }
+}
+
+// Ultra-wide container
+.uwd-container {
+    max-width: var(--container-wide-max-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.container-xxl {
+    @media (min-width: 1400px) {
+        max-width: 1320px;
+    }
+}

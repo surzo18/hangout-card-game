@@ -1,0 +1,91 @@
+.dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .dropdown-toggle {
+        display: flex;
+        align-items: center;
+        border: none;
+        box-shadow: none;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+        &:after {
+            content: '';
+            display: inline-block;
+            margin-left: 0.255rem;
+            vertical-align: 0.255rem;
+            color: white;
+            border-top: 0.4em solid;
+            border-right: 0.4em solid transparent;
+            border-left: 0.4em solid transparent;
+            transition: color 0.3s ease;
+        }
+
+        &:hover,
+        &:focus {
+            &:after {
+                color: var(--color-accent);
+            }
+        }
+
+        .dropdown-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            object-fit: contain;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+    }
+
+    .dropdown-menu {
+        background-color: var(--color-bg);
+        min-width: 10rem;
+        border: 1px solid var(--color-accent);
+        padding: 0.25rem 0;
+        margin-top: 0.5rem;
+        position: absolute;
+        left: 0;
+        top: 100%;
+        z-index: var(--z-index-dropdown);
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-md);
+        list-style: none;
+
+        opacity: 0;
+        transform: translateY(-8px);
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+
+        &.drop-left {
+            left: auto;
+            right: 0;
+        }
+
+        &.drop-right {
+            left: 0;
+            right: auto;
+        }
+
+        &.drop-up {
+            top: auto;
+            bottom: 100%;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        &.drop-down {
+            top: 100%;
+            bottom: auto;
+            margin-top: 0.5rem;
+            margin-bottom: 0;
+        }
+
+        &[aria-expanded='true'] {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+    }
+}

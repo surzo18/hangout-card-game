@@ -1,0 +1,44 @@
+// -----------------------------------------------------------------------------
+// File: _colors.scss
+// Description: Color variables for the project
+// -----------------------------------------------------------------------------
+
+// Brand Colors
+$primary: #3490dc;
+$secondary: #6574cd;
+$accent: #a855f7;
+
+// Status Colors
+$success: #38c172;
+$success-hover: #2f9e5f;
+$error: #e60019;
+$error-hover: #cc0016;
+$warning: #e66d45;
+$warning-hover: #da5126;
+$info: #3490dc;
+$info-hover: #2779bd;
+$disabled: #cccccc;
+
+// Grayscale
+$white: #ffffff;
+$gray-light: #f8f9fa;
+$gray: #dee2e6;
+$gray-dark: #6c757d;
+$black: #000000;
+
+// Utility Mapping (Optional - pre možné mapovanie)
+$colors: (
+    "primary": $primary,
+    "secondary": $secondary,
+    "accent": $accent,
+    "success": $success,
+    "error": $error,
+    "warning": $warning,
+    "info": $info,
+    "disabled": $disabled,
+    "white": $white,
+    "gray-light": $gray-light,
+    "gray": $gray,
+    "gray-dark": $gray-dark,
+    "black": $black
+);

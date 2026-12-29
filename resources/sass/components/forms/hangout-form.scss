@@ -1,0 +1,48 @@
+@use '../../abstracts' as *;
+@use '../../utilities' as *;
+
+#hangout-add-email-form {
+    max-width: 450px;
+
+    .hangout-form-input,
+    textarea,
+    select {
+        @extend .form-input;
+    }
+
+    .terms-link {
+        color: var(--color-secondary);
+
+        &:hover {
+            color: var(--color-accent);
+        }
+    }
+
+    .hangout-form-radio {
+        width: 20px;
+        height: 20px;
+        appearance: none;
+        border: 2px solid var(--color-white);
+        border-radius: 50%;
+        cursor: pointer;
+        position: relative;
+        transition: var(--transition-fast);
+
+        &:checked {
+            border-color: var(--color-white);
+            background-color: var(--color-accent);
+
+            &::after {
+                content: "";
+                position: absolute;
+                width: 10px;
+                height: 10px;
+                background-color: var(--color-white);
+                border-radius: 50%;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+        }
+    }
+}

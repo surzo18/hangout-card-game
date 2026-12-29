@@ -1,0 +1,245 @@
+@use '../../abstracts' as *;
+
+#hangout-entry {
+    position: relative;
+
+    .hangout-entry-rectangle {
+        @include rectangle-style;
+        position: relative;
+        width: 100%;
+        max-width: 90%;
+        height: 147.85vw;
+        min-height: 515px;
+        margin: 32vw auto 33.14vw;
+        z-index: 2;
+
+        .hangout-lion-koala-image {
+            position: absolute;
+            width: 69%;
+            height: auto;
+            max-width: 300px;
+            left: 50%;
+            top: 0;
+            z-index: 2;
+            transform: translate(-50%, -60%);
+            pointer-events: none;
+        }
+
+        .secondary-logo {
+            width: 60%;
+            height: 32.47vw;
+            max-width: 380px;
+            max-height: 216.89px;
+            margin: 6.4vw auto 0;
+            transition: color 0.3s ease, border 0.3s ease;
+        }
+
+        .hangout-moto {
+            color: var(--color-white);
+            max-width: 140px;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 600;
+            margin: 4vw auto 6.76vw;
+        }
+
+        .hangout-entry-buy-button {
+            width: 50vw;
+            max-width: 200px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 0.1rem;
+            transition: color 0.3s ease, border 0.3s ease;
+            background-color: var(--color-warning);
+            border:5px solid var(--color-white);
+        }
+
+        .hangout-entry-buy-button:hover{
+            background-color: var(--color-warning-hover);
+            border-color: var(--color-warning-hover);
+            color: var(--color-white);
+        }
+
+        .hangout-entry-line {
+            @include line;
+        }
+
+        .hangout-entry-line:first-of-type {
+            margin-right: 5%;
+            margin-left: 5%;
+        }
+
+        .hangout-entry-line:last-of-type {
+            margin-right: 5%;
+            margin-left: 5%;
+        }
+
+        .hangout-cover-image {
+            position: absolute;
+            width: 118.13%;
+            left: -8.45vw;
+            bottom: -2vw;
+
+            img {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 969 / 674;
+            }
+        }
+    }
+
+    .hanging-hedgehog-image.animated {
+        img {
+            animation: bounce 5s infinite;
+        }
+    }
+
+    .hanging-hedgehog-image {
+        position: absolute;
+        z-index: 1;
+        width: 34.44%;
+        left: 50%;
+        top: calc(100% - 5.59vw);
+        transform: translateX(-50%);
+        border-bottom: 3px solid var(--color-dark-red);
+    }
+}
+
+@include respond-to-large {
+    #hangout-entry {
+        .hangout-entry-rectangle {
+            height: 137.85vw;
+
+            .hangout-lion-koala-image {
+                max-width: 440px;
+            }
+
+            .hangout-moto {
+                max-width: 180px;
+                font-size: 1.2rem;
+            }
+
+            .hangout-entry-buy-button {
+                width: 48.31vw;
+                max-width: 250px;
+                font-size: 1.5rem;
+            }
+        }
+    }
+}
+
+@media only screen and (min-width: #{$medium-screen}px) {
+    #hangout-entry {
+        .hangout-entry-rectangle {
+            height: 133.85vw;
+            margin-top: 200px;
+
+            .hangout-moto {
+                max-width: 190px;
+                font-size: 1.3rem;
+            }
+        }
+
+        .hanging-hedgehog-image {
+            top: calc(100% - 5.99vw);
+        }
+    }
+}
+
+@media only screen and (min-width: #{$large-screen}px) {
+    #hangout-entry {
+        .hangout-entry-rectangle {
+            height: 123.70vw;
+
+            .hangout-moto {
+                max-width: 210px;
+                font-size: 1.5rem;
+            }
+        }
+    }
+}
+
+@include respond-to-extra-large{
+    #hangout-entry {
+        .hangout-entry-rectangle {
+            height: 39.6vw;
+            min-height: 35.83vw;
+            margin-bottom: 300px;
+            max-height: 800px;
+
+            .secondary-logo {
+                margin: 4.07% auto 0;
+                width: 22.7%;
+                height: 11.42vw;
+                max-width: none;
+            }
+
+            .hangout-entry-buy-button-container {
+                margin-top: 6.98%;
+            }
+
+            .hangout-entry-line {
+                border-bottom: 5px solid var(--color-white);
+            }
+
+            .hangout-moto {
+                color: var(--color-white);
+                max-width: 230px;
+                font-size: 1.6rem;
+                margin: 2.2% auto 6.45%;
+            }
+
+            .unicorn-cat-image {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 25%;
+                z-index: 3;
+            }
+
+            .drunk-parrot-image {
+                position: absolute;
+                width: 22.3%;
+                bottom: 15.54%;
+                left: 15.38%;
+                z-index: 2;
+            }
+
+            .kangaroo-dog-image {
+                position: absolute;
+                width: 26.86%;
+                bottom: 12.12%;
+                right: 8.76%;
+                z-index: 2;
+            }
+
+            .wolf-popcorn-image {
+                position: absolute;
+                width: 18.84%;
+                bottom: 0;
+                right: 0;
+                z-index: 3;
+            }
+
+        }
+
+        .hanging-hedgehog-image {
+            max-width: 303px;
+            top: calc(100% - 65px);
+        }
+    }
+}
+
+@include respond-to-extra-large {
+    #hangout-entry {
+
+        .hangout-entry-rectangle {
+            min-height: auto;
+
+            .hangout-moto {
+                max-width: 300px;
+                font-size: 1.7rem;
+            }
+        }
+    }
+}

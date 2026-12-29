@@ -1,0 +1,38 @@
+@use '../../abstracts' as *;
+
+/* =======================================
+   Logo Transition on Hover (SVG classes)
+======================================= */
+.main-logo-container .cls-1 {
+    transition: fill 0.3s;
+}
+
+.main-logo-container path:not(.cls-1) {
+    transition: fill 0.3s;
+}
+
+.main-logo-container:hover .cls-1 {
+    fill: var(--color-accent);
+}
+
+.main-logo-container:hover path:not(.cls-1) {
+    fill: var(--color-white);
+}
+
+/* =======================================
+   Base Logo Size
+======================================= */
+.main-logo {
+    width: 11.25rem;   // 180px
+    height: 1.875rem;  // 30px
+}
+
+/* =======================================
+   Responsive Adjustment for Large Screens
+======================================= */
+@include respond-to-large {
+    .main-logo {
+        width: 15.9375rem; // 255px
+        height: 2.6875rem; // 43px
+    }
+}

@@ -1,0 +1,24 @@
+// -----------------------------------------------------------------------------
+// File: _status.scss
+// Description: Defines utility classes for status-based color coding
+// -----------------------------------------------------------------------------
+
+// Status-to-color map
+$status-colors: (
+    pending: var(--color-warning),
+    completed: var(--color-success),
+    succeeded: var(--color-success),
+    canceled: var(--color-danger),
+    requires_payment_method: var(--color-info),
+    requires_confirmation: var(--color-info),
+    requires_action: var(--color-accent),
+    processing: var(--color-secondary),
+    requires_capture: var(--color-primary)
+);
+
+// Generate .status-* classes dynamically
+@each $status, $color in $status-colors {
+    .status-#{$status} {
+        color: #{$color};
+    }
+}

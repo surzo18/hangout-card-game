@@ -1,0 +1,55 @@
+#donio {
+    .donio-rectangle {
+        @include rectangle-style;
+        align-items: center;
+        background-color: #e66d45;
+        border-radius: 4px;
+        color: #fff8ee;
+        display: inline-flex;
+        font-size: 12px;
+        font-variant-numeric: proportional-nums;
+        font-weight: 500;
+        justify-content: center;
+        letter-spacing: 4px;
+        line-height: 16px;
+        padding: 16px;
+        text-align: center;
+        text-transform: uppercase;
+        transition: background-color .2s ease, border-color .2s ease;
+        border:none;
+    }
+
+
+    .donio-rectangle:hover {
+        background-color:$orange-hover;
+        text-decoration: none;
+    }
+
+    .donio-logo{
+        flex-grow: 1;
+        width: 100%;
+        max-width: 60px;
+        height: auto;
+        margin-top: 3px;
+    }
+
+    .info-icon{
+        width:22px;
+        height: 22px;
+        color: var(--color-white);
+        margin-right:10px;
+    }
+
+    .donio-text{
+        text-align: start;
+    }
+}
+
+@media only screen and (min-width: #{$medium-screen}px) {
+    #donio {
+        .donio-logo{
+            margin-top: 0;
+            max-width: 120px;
+        }
+    }
+}

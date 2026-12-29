@@ -1,0 +1,31 @@
+// -----------------------------------------------------------------------------
+// File: _media-query.scss
+// Description: Contains media query helpers and breakpoints
+// -----------------------------------------------------------------------------
+
+@use 'variables' as *;
+
+// Media query mixins
+@mixin respond-to-small {
+    @media (min-width: #{$small-screen}px) {
+        @content;
+    }
+}
+
+@mixin respond-to-medium {
+    @media (min-width: #{$medium-screen}px) {
+        @content;
+    }
+}
+
+@mixin respond-to-large {
+    @media (min-width: #{$large-screen}px) {
+        @content;
+    }
+}
+
+@mixin respond-to-extra-large {
+    @media (min-width: #{$extra-large-screen}px) {
+        @content;
+    }
+}

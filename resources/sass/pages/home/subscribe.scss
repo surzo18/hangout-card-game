@@ -1,0 +1,130 @@
+@use '../../abstracts' as *;
+
+#subscribe {
+    .upper-line {
+        width: 29.07vw;
+        max-width:303px;
+        border-top: 3px solid var(--color-dark-red);
+        margin-bottom: 80px;
+    }
+
+    .subscribe-text-container{
+        position: relative;
+    }
+
+    .last-header {
+        font-size: 1.1rem;
+    }
+
+    .marked-text {
+        line-height: 1.4rem;
+        border-bottom: 3px solid #B61111;
+    }
+
+    .phone-kangaroo-image {
+        position: absolute;
+        width: 36.74vw;
+        top: -50px;
+        right: -10px;
+        transform: scaleX(-1);
+        max-width: 465px;
+    }
+
+    .subscribe-hedgehog-image {
+        width: 40.23vw;
+        margin-left: -20px;
+        margin-top: -20px;
+        min-width: 153px;
+        max-width: 403px;
+    }
+}
+
+@include respond-to-small {
+    #subscribe {
+        padding-bottom: 80px;
+
+        .subscribe-box{
+            position: relative;
+            width: 100%;
+            background-color:var(--color-accent);
+            border: 3px solid var(--color-white);
+            border-radius: 25px;
+            padding-top:3.28vw;
+            padding-bottom:3.28vw;
+
+            .subscribe-hedgehog-image-pc{
+                position: absolute;
+                top:0;
+                left:0;
+                width:19vw;
+                max-width: 265px;
+            }
+        }
+
+        .subscribe-text-container{
+            position: static;
+        }
+
+        .main-page-lower-header{
+            text-align: center;
+            font-size: 2.1rem;
+            line-height: 2.2rem;
+            border-bottom:0;
+        }
+
+        .main-page-upper-header{
+            text-align: center;
+            font-size: 1.6rem;
+        }
+
+        .last-header {
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .marked-text {
+            line-height: 1.8rem;
+        }
+
+        .phone-kangaroo-image {
+            max-width: 326px;
+            width: 24.22vw;
+            top:-9.90vw;
+            right:0;
+        }
+    }
+}
+
+@media only screen and (min-width: #{$large-screen}px) {
+    #subscribe{
+        .main-page-lower-header{
+            font-size: 2.5rem;
+            line-height: 2.6rem;
+        }
+
+        .main-page-upper-header{
+            font-size: 1.8rem;
+        }
+
+        .last-header {
+            font-size: 1.2rem;
+        }
+
+        .marked-text {
+            line-height: 1.9rem;
+        }
+    }
+}
+
+@include respond-to-extra-large{
+    #subscribe {
+        .subscribe-box{
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+        .phone-kangaroo-image {
+            top:-130px;
+        }
+    }
+}
+

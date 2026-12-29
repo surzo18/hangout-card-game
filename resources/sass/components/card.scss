@@ -1,0 +1,50 @@
+// -----------------------------------------------------------------------------
+// File: _card.scss
+// Description: Card component styles (based on Bootstrap-like architecture).
+// -----------------------------------------------------------------------------
+
+@use '../abstracts' as *;
+
+.card {
+    background-color: var(--card-bg, #fff);
+    border: 1px solid var(--card-border, #dee2e6);
+    border-radius: var(--card-radius, 0.5rem);
+    box-shadow: var(--card-shadow, 0 2px 6px rgba(0, 0, 0, 0.05));
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+}
+
+.card-body {
+    padding: var(--card-padding, 1rem);
+    flex: 1 1 auto;
+}
+
+.card-header {
+    padding: var(--card-padding, 1rem);
+    border-bottom: 1px solid var(--card-border, #dee2e6);
+    background-color: var(--card-header-bg, transparent);
+    font-weight: 600;
+}
+
+.card-footer {
+    padding: var(--card-padding, 1rem);
+    border-top: 1px solid var(--card-border, #dee2e6);
+    background-color: var(--card-footer-bg, transparent);
+}
+
+.card-title {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+}
+
+.card-text {
+    margin-bottom: 1rem;
+}
+
+.card.bg-transparent {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}

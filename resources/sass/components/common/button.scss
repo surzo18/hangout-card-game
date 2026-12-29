@@ -1,0 +1,174 @@
+// -----------------------------------------------------------------------------
+// File: _buttons.scss
+// Description: CSS Custom Properties–based button component with hardcoded variants
+//              for full themability via :root and theme overrides.
+// -----------------------------------------------------------------------------
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    user-select: none;
+    border: 1px solid transparent;
+    border-radius: var(--btn-radius, 4px);
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:disabled,
+    &.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+}
+
+// === Button variants (with CSS variables) ===
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+
+    &:hover {
+        background-color: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
+    }
+
+    &:active {
+        background-color: var(--color-primary-active);
+        border-color: var(--color-primary-active);
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 0.25rem var(--color-focus-ring);
+    }
+}
+
+.btn-warning {
+    background-color: var(--color-warning);
+    color: var(--color-black);
+    border-color: var(--color-warning);
+
+    &:hover {
+        background-color: var(--color-warning-hover);
+        border-color: var(--color-warning-hover);
+    }
+
+    &:active {
+        background-color: var(--color-warning-active);
+        border-color: var(--color-warning-active);
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 0.25rem var(--color-focus-ring);
+    }
+}
+
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-black);
+    border-color: var(--color-secondary);
+
+    &:hover {
+        background-color: var(--color-secondary-hover);
+    }
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: var(--color-white);
+    border-color: var(--color-danger);
+
+    &:hover {
+        background-color: var(--color-danger-hover);
+    }
+}
+
+.btn-light {
+    background-color: var(--color-input-bg);
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+.btn-dark {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    border-color: var(--color-black);
+}
+
+.btn-white {
+    background-color: var(--color-white);
+    color: var(--color-text);
+    border-color: var(--color-white);
+}
+
+.btn-transparent {
+    background-color: transparent !important;
+    color: inherit !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.btn-success {
+    background-color: var(--color-success);
+    color: var(--color-white);
+    border-color: var(--color-success);
+
+    &:hover {
+        background-color: var(--color-success-hover);
+        border-color: var(--color-success-hover);
+    }
+
+    &:active {
+        background-color: var(--color-success-active);
+        border-color: var(--color-success-active);
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 0.25rem var(--color-focus-ring);
+    }
+}
+
+
+// === Sizing variants ===
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    border-radius: 3px;
+}
+
+.btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1.25rem;
+    border-radius: 6px;
+}
+
+.btn-outline-light {
+    background-color: transparent;
+    color: var(--color-white);
+    border-color: var(--color-white);
+
+    &:hover {
+        background-color: var(--color-white);
+        color: var(--color-black);
+    }
+
+    &:active {
+        background-color: var(--color-white);
+        color: var(--color-black);
+        border-color: var(--color-white);
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 0.25rem var(--color-focus-ring);
+    }
+}

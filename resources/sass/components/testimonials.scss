@@ -1,0 +1,122 @@
+@use '../abstracts' as *;
+
+.customer-testimonials {
+    min-height: 320px;
+
+    .single-testimonial-container {
+        display: flex;
+        flex-grow: 1;
+        justify-content: center;
+        align-items: center;
+        max-width: 350px;
+        margin:40px;
+    }
+
+    .testimonials-container {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .testimonial-arrow {
+        .arrow-right {
+            width: 30px;
+            height: 30px;
+        }
+    }
+
+    .icon-star {
+        width: 25px;
+        height: 25px;
+        display: inline-block;
+        color:var(--color-accent);
+        margin:0 5px;
+    }
+
+    .testimonial-arrow {
+        color:var(--color-accent);
+        margin-top: -40px;
+    }
+
+    .testimonial-arrow:hover {
+        color: var(--color-white);
+        cursor: pointer;
+    }
+
+    .testimonial-arrow:last-of-type {
+        transform: scaleX(-1);
+    }
+
+    .testimonials-name {
+        color: var(--color-danger);
+        font-weight: 600;
+    }
+
+    .bottom-line {
+        border-bottom: 3px solid var(--color-danger);
+        width: 50px;
+    }
+}
+
+@media only screen and (min-width: 430px) {
+    .customer-testimonials {
+        min-height: 240px;
+    }
+}
+
+@include respond-to-large {
+    .customer-testimonials {
+        min-height: 220px;
+
+        .testimonials-name {
+            font-size: 1rem;
+        }
+
+    }
+}
+
+@media only screen and (min-width: #{$large-screen}px) {
+    .customer-testimonials {
+        min-height: 240px;
+
+        .js-testimonial {
+            .text-paragraph-special {
+                margin-bottom: 20px;
+            }
+        }
+
+        .testimonials-container {
+            max-width: 350px;
+        }
+
+        .testimonial-arrow {
+            .arrow-right {
+                width: 50px;
+                height: 40px;
+            }
+        }
+
+        .testimonials-name {
+            font-size: 1.2rem;
+        }
+    }
+}
+
+
+@include respond-to-extra-large{
+    .customer-testimonials {
+        min-height: 375px;
+
+        .testimonials-container {
+            max-width: 450px;
+        }
+
+    }
+}
+
+@include respond-to-extra-large {
+    .customer-testimonials {
+        .testimonials-container {
+            max-width: 450px;
+        }
+    }
+}
