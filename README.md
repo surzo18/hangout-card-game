@@ -16,7 +16,14 @@ The buyer chooses a quantity, enters delivery details and selects a payment and 
 |:---:|:---:|:---:|
 | [![Mobile storefront](screenshots/mobile.jpg)](screenshots/mobile.jpg) | [![Quantity controls and customer details](screenshots/checkout.jpg)](screenshots/checkout.jpg) | [![Card payment, pickup and delivery options](screenshots/delivery.jpg)](screenshots/delivery.jpg) |
 
-[Desktop product and pricing](screenshots/product.jpg) · [Checkout controller](app/Http/Controllers/Order/OrderController.php) · [Packeta widget](resources/js/Features/Packeta/index.js)
+<details>
+<summary><strong>See the desktop product page</strong> · Card artwork, pricing and purchase button</summary>
+
+![Desktop product section with the game box, cards and discounted price](screenshots/product.jpg)
+
+</details>
+
+[Checkout controller](app/Http/Controllers/Order/OrderController.php) · [Packeta widget](resources/js/Features/Packeta/index.js)
 
 ## Order management
 
