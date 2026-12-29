@@ -1,17 +1,53 @@
-# Hangout · Card game storefront
+# Hangout · From storefront to fulfilment
 
-I built Hangout to sell a physical party game. The Laravel application connects a bilingual storefront to an order dashboard, Stripe Checkout and Packeta pickup points.
+I built the online store for Hangout, a physical party card game. Customers could order in English or Slovak and choose a Packeta pickup point or home delivery. The same Laravel application gave me an order queue, payment records and invoices.
 
-<p align="center"><img src="resources/assets/imgs/mockups/playing-cards.png" width="640" alt="The Hangout box with the Backlash and Candy Commando cards"></p>
+**[Mobile checkout](#mobile-checkout)** · [Order management](#order-management) · [Follow an order](#follow-an-order) · [Build the frontend](#build-the-frontend-locally)
 
-**Retired project.** This is a source snapshot for code review. The shop is offline. Deployment files, production settings, customer records, rulebook PDFs and video files are excluded. The example environment leaves integration credentials blank.
+![Hangout storefront with an illustrated cast of party animals and a Buy Now button](screenshots/storefront.jpg)
+
+**Retired store.** I captured these screens from the Laravel application running locally with a temporary SQLite database. All customer details and orders are fictional. The shop is offline.
+
+## Mobile checkout
+
+The buyer chooses a quantity, enters delivery details and selects a payment and shipping method. Open any screen to see it at full size.
+
+| Storefront | Order details | Payment and shipping |
+|:---:|:---:|:---:|
+| [![Mobile storefront](screenshots/mobile.jpg)](screenshots/mobile.jpg) | [![Quantity controls and customer details](screenshots/checkout.jpg)](screenshots/checkout.jpg) | [![Card payment, pickup and delivery options](screenshots/delivery.jpg)](screenshots/delivery.jpg) |
+
+[Desktop product and pricing](screenshots/product.jpg) · [Checkout controller](app/Http/Controllers/Order/OrderController.php) · [Packeta widget](resources/js/Features/Packeta/index.js)
+
+## Order management
+
+The admin can find an order by number, name, email or status. In the example below, order **1048** has shipped. Opening it shows two games at €20 each, €2.50 shipping and a €42.50 total.
+
+[![Admin order queue with status filters, payment methods and sample orders](screenshots/orders.jpg)](screenshots/orders.jpg)
+
+<details>
+<summary><strong>Open order 1048</strong> · Items, delivery, billing and invoice action</summary>
+
+![Shipped order with two games, a delivery charge and fictional customer data](screenshots/order-detail.jpg)
+
+[Order list](resources/views/pages/admin/orders/index.blade.php) · [Order detail](resources/views/pages/admin/orders/show.blade.php) · [Invoice template](resources/views/pages/admin/orders/invoice.blade.php)
+</details>
 
 ## Follow an order
 
-1. **Delivery** · The [Packeta widget](resources/js/Features/Packeta/index.js) lets a buyer select a pickup point during checkout.
-2. **Order creation** · [OrderService](app/Services/Order/OrderService.php) updates order details and product quantities in a database transaction and records the change in the order history.
-3. **Payment** · [StripeService](app/Services/Stripe/StripeService.php) builds the checkout session. The [webhook controller](app/Http/Controllers/Api/StripeWebhookController.php) passes the payload and signature to the service, which handles completed and expired sessions as well as refunds.
-4. **Fulfilment** · The [admin views](resources/views/pages/admin/orders/) expose order details and invoicing. [Feature tests](tests/Feature/) cover controllers, middleware and order emails.
+```mermaid
+flowchart LR
+    Form[Checkout] --> Order[Order service]
+    Order --> DB[(Orders and items)]
+    Order --> Stripe[Stripe Checkout]
+    Stripe -->|Signed event| Hook[Webhook controller]
+    Hook --> Payments[Stripe service]
+    Payments --> DB
+    DB --> Admin[Order dashboard]
+```
+
+1. **Save the order.** [OrderService](app/Services/Order/OrderService.php) updates the items, delivery details and order history in a database transaction.
+2. **Handle payment events.** [StripeService](app/Services/Stripe/StripeService.php) creates the checkout session. The [webhook controller](app/Http/Controllers/Api/StripeWebhookController.php) passes the payload and signature to the service, which processes completed sessions, expirations and refunds.
+3. **Review the result.** The [admin screens](resources/views/pages/admin/orders/) expose the order and invoice. The [feature tests](tests/Feature/) cover controllers, middleware and order emails.
 
 ## Build the frontend locally
 
@@ -22,6 +58,6 @@ npm ci --ignore-scripts
 npm run prod
 ```
 
-[Laravel Mix](webpack.mix.js) compiles the storefront and admin JavaScript, builds Sass and copies the original artwork into the public directory. The frontend build runs without payment credentials.
+[Laravel Mix](webpack.mix.js) compiles the storefront and admin JavaScript, builds Sass and copies artwork to the public directory. Building these assets requires no integration credentials.
 
-The backend targets PHP 8.2 and Laravel 12. For local experiments use a disposable database, synthetic data and sandbox integrations. The archive is unmaintained and is intended for local review only.
+The backend targets PHP 8.2 and Laravel 12. This unmaintained snapshot excludes deployment settings, customer records, rulebook PDFs and video files. Use a disposable database, synthetic data and sandbox integrations for local experiments.
