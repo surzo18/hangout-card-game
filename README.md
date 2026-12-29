@@ -1,5 +1,7 @@
 # Hangout · From storefront to fulfilment
 
+<p><img src="./docs/stack/php.svg" alt="PHP" height="32"> <img src="./docs/stack/laravel.svg" alt="Laravel" height="32"> <img src="./docs/stack/mysql.svg" alt="MySQL" height="32"> <img src="./docs/stack/javascript.svg" alt="JavaScript" height="32"> <img src="./docs/stack/sass.svg" alt="Sass" height="32"> <img src="./docs/stack/stripe.svg" alt="Stripe" height="32"></p>
+
 I built the online store for Hangout, a physical party card game. Customers could order in English or Slovak and choose a Packeta pickup point or home delivery. The same Laravel application gave me an order queue, payment records and invoices.
 
 **[Mobile checkout](#mobile-checkout)** · [Order management](#order-management) · [Follow an order](#follow-an-order) · [Build the frontend](#build-the-frontend-locally)
